@@ -39,6 +39,9 @@ def version():
 def list_tasks():
     return store.list()
 
+@app.get("/about", tags=["system"])
+def about():
+    return {"description": "API de gestion de tâches", "team": "Binôme A-B"}
 
 @app.get("/tasks/{task_id}", response_model=Task, tags=["tasks"])
 def get_task(task_id: int):
