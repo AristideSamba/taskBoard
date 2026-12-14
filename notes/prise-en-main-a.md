@@ -1,0 +1,1 @@
+# .venv permet de créer un environnement de configuration 
