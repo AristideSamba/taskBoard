@@ -152,3 +152,33 @@ def test_about(client):
      response = client.get("/about")
      assert response.status_code == 200
      assert response.json() == {"description": "API de gestion de tâches", "team": "Binôme A-B",}
+
+# --- Task_lifecycle --------------------------------------------------------
+
+
+# --- Task_lifecycle --------------------------------------------------------
+
+
+def test_task_lifecycle(client):
+    # 1. Créer une tâche et vérifier le 201
+    create_response = client.post("/tasks", json={"title": "Prepare demo"})
+    assert create_response.status_code == 201
+    created = create_response.json()
+
+    # 2. Lire son identifiant
+    task_id = created["id"]
+    assert created["completed"] is False
+
+    # 3. La marquer terminée (200) et vérifier completed
+    patch_response = client.patch(f"/tasks/{task_id}", json={"completed": True})
+    assert patch_response.status_code == 200
+    assert patch_response.json()["completed"] is True
+
+    # 4. La supprimer (204)
+    delete_response = client.delete(f"/tasks/{task_id}")
+    assert delete_response.status_code == 204
+    assert delete_response.content == b""
+
+    # 5. Vérifier que sa consultation renvoie 404
+    get_after_delete = client.get(f"/tasks/{task_id}")
+    assert get_after_delete.status_code == 404
