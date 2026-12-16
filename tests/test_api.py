@@ -145,9 +145,6 @@ def test_update_rejects_invalid_title(client, title):
     assert response.status_code == 422
     assert client.get("/tasks/1").json()["title"] == "Learn Git"
 
-
-# --- About --------------------------------------------------------
-
 def test_about(client):
      response = client.get("/about")
      assert response.status_code == 200

@@ -78,3 +78,10 @@ def delete_task(task_id: int):
     if not store.delete(task_id):
         raise _not_found(task_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@app.get("/about")
+def about():
+    return {
+        "description": "API de gestion de tâches",
+        "team": "Binôme A-B",
+    }
