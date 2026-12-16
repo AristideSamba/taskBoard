@@ -152,3 +152,18 @@ def test_about(client):
         "description": "API de gestion de tâches",
         "team": "Binôme A-B",
     }
+def test_task_lifecycle(client):
+    res_create = client.post("/tasks", json={"title": "Test lifecycle"})
+    assert res_create.status_code == 201
+
+    task_id = res_create.json()["id"]
+
+    res_update = client.patch(f"/tasks/{task_id}", json={"completed": True})
+    assert res_update.status_code == 200
+    assert res_update.json()["completed"] is True
+
+    res_delete = client.delete(f"/tasks/{task_id}")
+    assert res_delete.status_code == 204
+
+    res_get = client.get(f"/tasks/{task_id}")
+    assert res_get.status_code == 404
